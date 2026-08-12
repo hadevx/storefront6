@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   NOVA — design tokens
+   A restrained system: ink, paper, one volt accent. Nothing else.
+   ========================================================================= */
+@layer base {
+  :root {
+    --nova-ink: #0a0a0b;
+    --nova-ink-deep: #050506;
+    --nova-ink-soft: #141416;
+    --nova-paper: #f3f2ed;
+    --nova-paper-pure: #fbfaf7;
+    --nova-volt: #c8ff2e;
+
+    /* hairlines are theme-aware so sections can flip ink/paper freely */
+    --nova-line: rgba(255, 255, 255, 0.1);
+    --nova-line-strong: rgba(255, 255, 255, 0.22);
+    --nova-muted: #8a8a8f;
+
+    --nova-edge: clamp(1.25rem, 4vw, 4.5rem);
+    --nova-header: 4.5rem;
+
+    color-scheme: dark;
+  }
+
+  /* Sections opt into the paper palette; hairlines invert with them. */
+  .on-paper {
+    --nova-line: rgba(10, 10, 11, 0.12);
+    --nova-line-strong: rgba(10, 10, 11, 0.28);
+    --nova-muted: #6c6c72;
+    color-scheme: light;
+  }
+
+  * {
+    border-color: var(--nova-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+    /* `clip` rather than `hidden`: it stops stray decorative layers from
+       widening the page without turning the root into a scroll container,
+       which would silently break every `position: sticky` on the site. */
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background: var(--nova-ink);
+    color: var(--nova-paper);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Lenis-managed smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--nova-volt);
+    color: #0a0a0b;
+  }
+
+  /* Focus: always visible, never ugly. */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--nova-volt);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2e;
+    border: 3px solid var(--nova-ink);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a40;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* The UA's search affordances don't belong in this type treatment. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Native cursor is replaced on fine-pointer devices only. */
+  html[data-cursor="on"],
+  html[data-cursor="on"] * {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  /* ---- rhythm helpers ------------------------------------------------- */
+  .edge {
+    padding-left: var(--nova-edge);
+    padding-right: var(--nova-edge);
+  }
+
+  .rule {
+    border-top: 1px solid var(--nova-line);
+  }
+
+  /* ---- typography ----------------------------------------------------- */
+  .display {
+    font-family: "Inter Tight", Inter, system-ui, sans-serif;
+    font-weight: 500;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+  }
+
+  .display-xl {
+    font-size: clamp(3.4rem, 13.5vw, 15rem);
+  }
+  .display-lg {
+    font-size: clamp(2.6rem, 8.5vw, 8.5rem);
+  }
+  .display-md {
+    font-size: clamp(2rem, 5.2vw, 4.75rem);
+  }
+  .display-sm {
+    font-size: clamp(1.6rem, 3.2vw, 2.75rem);
+  }
+
+  .label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.625rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .serif-accent {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---- surfaces ------------------------------------------------------- */
+  /* Grain: a single fixed layer, not a per-card texture. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, var(--nova-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--nova-line) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  /* A soft pool of light beneath hero products — replaces box-shadow. */
+  .product-pool {
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 50%,
+      rgba(200, 255, 46, 0.16),
+      rgba(200, 255, 46, 0) 70%
+    );
+  }
+
+  /* Outlined display type — fills in on hover. Used by the category index. */
+  .text-outline {
+    -webkit-text-stroke: 1px rgba(243, 242, 237, 0.4);
+    color: transparent;
+    transition:
+      color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      -webkit-text-stroke-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .text-outline-on,
+  .group:hover .text-outline-hover {
+    -webkit-text-stroke-color: transparent;
+    color: var(--nova-paper);
+  }
+
+  /* Product images are frequently black objects shot on black. The stage gives
+     them a lit floor to sit on without turning the tile into a card. */
+  .stage {
+    background: radial-gradient(115% 110% at 50% 0%, #1e1e22 0%, #151517 55%, #101012 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  }
+  .on-paper .stage {
+    background: radial-gradient(115% 110% at 50% 0%, #ffffff 0%, #ecebe5 55%, #e0ded6 100%);
+    box-shadow: inset 0 0 0 1px rgba(10, 10, 11, 0.08);
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--nova-ink-soft);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    animation: nova-shimmer 1.6s infinite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Dissolves an image into the page instead of framing it in a box. */
+  .mask-vignette {
+    -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 55%, transparent 80%);
+    mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 55%, transparent 80%);
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  .fade-edges-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .gpu {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* =========================================================================
+   Motion preferences — honoured globally, not per component.
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain::after {
+    display: none;
+  }
+}

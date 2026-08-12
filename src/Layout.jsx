@@ -5,7 +5,7 @@ import FooterClone from "./components/FooterClone";
 function Layout({ children, className }) {
   return (
     <div className={clsx("font-[Manrope] ", className && className)}>
-      <Header />
+      {/* <Header /> */}
       {children}
       <Footer />
       {/* <FooterClone /> */}

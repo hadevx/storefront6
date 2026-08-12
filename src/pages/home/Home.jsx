@@ -30,12 +30,15 @@ import { HeritageSection } from "../../components/Heritage.jsx";
 import HeroSection8 from "../../components/HeroSection8.jsx";
 import Fahad from "../../components/Fahad.jsx";
 import Clone from "../../components/Clone.jsx";
-import Clone2 from "../../components/Clone2.jsx";
+import Stamp from "../../components/Stamp.jsx";
 import Clone3 from "../../components/Clone3.jsx";
 import New from "../../components/New.jsx";
 import Test from "../../components/Test.jsx";
 import CategoryTabs from "../../components/CategoryTabs.jsx";
 import Marquee from "../../components/Marquee.jsx";
+import Kuwait from "../../components/Kuwait.jsx";
+import HossamHouseGrid from "../../components/HossamHouseGrid.jsx";
+
 function Home() {
   const { data: products, isLoading, refetch } = useGetLatestProductsQuery();
 
@@ -58,11 +61,13 @@ function Home() {
         {/* <Fahad /> */}
         {/* <Luxery /> */}
         {/* <Test /> */}
-        {/* <Clone2 /> */}
-        <Clone3 />
+        {/* <HossamHouseGrid /> */}
+        <Kuwait />
+        {/* <Stamp /> */}
+        {/* <Clone3 /> */}
         {/* <HeroSection /> */}
-        <Marquee />
-        <CategoryTabs />
+        {/* <Marquee /> */}
+        {/* <CategoryTabs /> */}
         {/* <HeroSection3 /> */}
         {/* <HeroSection5 /> */}
         {/* <HeroSection6 /> */}
@@ -73,7 +78,7 @@ function Home() {
         {/* <HeritageSection /> */}
         {/* <MaterialsSection /> */}
         {/* <X /> */}
-        <Y />
+        {/* <Y /> */}
       </SmoothScroll>
     </Layout>
   );
